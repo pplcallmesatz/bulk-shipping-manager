@@ -1,0 +1,639 @@
+/* Bulk Shipping Class Manager Styles */
+
+.bscm-container {
+    margin-top: 20px;
+}
+
+/* Filters Section */
+.bscm-filters {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bscm-search-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex: 1;
+    min-width: 300px;
+}
+
+.bscm-search-box input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.bscm-search-box .button {
+    white-space: nowrap;
+}
+
+.bscm-filter-options {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.bscm-filter-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+}
+
+.bscm-filter-checkbox input[type="checkbox"] {
+    margin: 0;
+}
+
+.bscm-stats {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Table Container */
+.bscm-table-container {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bscm-table-container.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.bscm-products-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bscm-products-table th {
+    background: #f9f9f9;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid #ddd;
+    color: #23282d;
+}
+
+.bscm-products-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    vertical-align: middle;
+}
+
+.bscm-products-table tr:hover {
+    background-color: #f9f9f9;
+}
+
+.bscm-products-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Product Column */
+.bscm-products-table td:first-child {
+    width: 30%;
+}
+
+/* Variant Column */
+.bscm-products-table td:nth-child(2) {
+    width: 20%;
+}
+
+.variant-name {
+    display: inline-block;
+    background: #e7f3ff;
+    color: #0073aa;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid #b3d9ff;
+}
+
+.no-variant {
+    display: inline-block;
+    background: #f0f0f0;
+    color: #666;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-style: italic;
+    border: 1px solid #ddd;
+}
+
+/* Product variant row styling */
+.product-variant {
+    background-color: #fafafa;
+}
+
+.product-variant:hover {
+    background-color: #f5f5f5;
+}
+
+.product-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.product-thumbnail {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.product-thumbnail:hover {
+    border-color: #0073aa;
+    box-shadow: 0 2px 4px rgba(0, 115, 170, 0.2);
+}
+
+.product-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.product-thumbnail.no-image {
+    background: #f0f0f0;
+    border: 1px dashed #ccc;
+}
+
+.no-image-placeholder {
+    color: #999;
+    font-size: 10px;
+    text-align: center;
+    font-style: italic;
+}
+
+.product-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-details strong {
+    color: #23282d;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.product-details a {
+    text-decoration: none;
+    color: #0073aa;
+}
+
+.product-details a:hover {
+    color: #005a87;
+}
+
+.product-details small {
+    color: #666;
+    font-size: 12px;
+    display: block;
+}
+
+/* Shipping Class Column */
+.bscm-products-table td:nth-child(3) {
+    width: 20%;
+}
+
+/* Dimensions & Weight Column */
+.bscm-products-table td:nth-child(4) {
+    width: 30%;
+}
+
+.product-dimensions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.dimension-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dimension-row label {
+    font-weight: 500;
+    color: #666;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dimension-row input[type="number"] {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+    background: #fff;
+}
+
+.dimension-row input[type="number"]:focus {
+    border-color: #0073aa;
+    outline: none;
+    box-shadow: 0 0 0 1px #0073aa;
+}
+
+.dimension-row .save-status {
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.shipping-class-select {
+    width: 100%;
+    max-width: 250px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.shipping-class-select:focus {
+    border-color: #0073aa;
+    outline: none;
+    box-shadow: 0 0 0 1px #0073aa;
+}
+
+/* Save Status */
+.save-status {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.save-status .saving {
+    color: #f0b849;
+}
+
+.save-status .saved {
+    color: #46b450;
+}
+
+.save-status .error {
+    color: #dc3232;
+}
+
+/* Remove Actions Column - no longer needed */
+
+.bscm-products-table .button-small {
+    padding: 4px 8px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Pagination */
+.bscm-pagination {
+    background: #fff;
+    padding: 20px;
+    border: 1px solid #ccd0d4;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.bscm-pagination-info {
+    font-size: 14px;
+    color: #666;
+}
+
+.bscm-pagination-links {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.bscm-page-link {
+    display: inline-block;
+    padding: 6px 12px;
+    text-decoration: none;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    color: #0073aa;
+    font-size: 14px;
+    line-height: 1.4;
+    background: #fff;
+    transition: all 0.2s ease;
+}
+
+.bscm-page-link:hover {
+    background: #f9f9f9;
+    border-color: #0073aa;
+    color: #005a87;
+}
+
+.bscm-page-link.current {
+    background: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+    cursor: default;
+}
+
+.bscm-page-link.current:hover {
+    background: #0073aa;
+    color: #fff;
+}
+
+/* Loading Indicator */
+.bscm-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.bscm-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #0073aa;
+    border-radius: 50%;
+    animation: bscm-spin 1s linear infinite;
+}
+
+@keyframes bscm-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.bscm-loading span {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* No Products Message */
+.no-products {
+    text-align: center;
+    color: #666;
+    font-style: italic;
+    padding: 40px 20px;
+}
+
+/* Image Modal */
+.bscm-image-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bscm-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(2px);
+}
+
+.bscm-modal-content {
+    position: relative;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 90%;
+    max-height: 90%;
+    overflow: hidden;
+    animation: bscm-modal-fade-in 0.3s ease-out;
+}
+
+@keyframes bscm-modal-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.bscm-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.bscm-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+    color: #23282d;
+    font-weight: 600;
+}
+
+.bscm-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.bscm-modal-close:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.bscm-modal-body {
+    padding: 20px;
+    text-align: center;
+    max-height: 70vh;
+    overflow: auto;
+}
+
+.bscm-modal-body img {
+    max-width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Body scroll lock when modal is open */
+body.bscm-modal-open {
+    overflow: hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .bscm-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .bscm-search-box {
+        flex-direction: column;
+        min-width: auto;
+    }
+    
+    .bscm-search-box input[type="text"] {
+        min-width: auto;
+    }
+    
+    .bscm-filter-options {
+        justify-content: center;
+    }
+    
+    .bscm-pagination {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .bscm-pagination-links {
+        justify-content: center;
+    }
+    
+    .bscm-products-table {
+        font-size: 13px;
+    }
+    
+    .bscm-products-table th,
+    .bscm-products-table td {
+        padding: 8px 10px;
+    }
+    
+    .shipping-class-select {
+        max-width: 100%;
+    }
+    
+    .product-info {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .product-thumbnail {
+        width: 50px;
+        height: 50px;
+        align-self: center;
+    }
+    
+    .variant-name,
+    .no-variant {
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+    
+    .product-dimensions {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    
+    .dimension-row input[type="number"] {
+        font-size: 11px;
+        padding: 3px 6px;
+    }
+    
+    .bscm-modal-content {
+        max-width: 95%;
+        max-height: 95%;
+    }
+    
+    .bscm-modal-header {
+        padding: 15px 20px 10px;
+    }
+    
+    .bscm-modal-header h3 {
+        font-size: 16px;
+    }
+    
+    .bscm-modal-body {
+        padding: 15px;
+    }
+}
+
+/* WordPress Admin Integration */
+.wp-admin .bscm-container {
+    max-width: 100%;
+}
+
+.wp-admin .bscm-filters {
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.wp-admin .bscm-table-container {
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+/* Accessibility */
+.shipping-class-select:focus,
+.bscm-page-link:focus {
+    outline: 2px solid #0073aa;
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .bscm-products-table th {
+        background: #000;
+        color: #fff;
+    }
+    
+    .bscm-products-table tr:hover {
+        background-color: #000;
+        color: #fff;
+    }
+} 
