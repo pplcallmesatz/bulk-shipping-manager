@@ -13,18 +13,27 @@ if (!defined('ABSPATH')) {
         <?php if (current_user_can('manage_options') && isset($_GET['debug']) && $_GET['debug'] === '1'): ?>
         <div class="bscm-debug" style="background: #fff; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 4px;">
             <h3>Debug Information</h3>
+            <p><strong>Filter Active:</strong> <?php echo $filter_no_shipping ? 'Yes (No Shipping Class)' : 'No'; ?></p>
+            <p><strong>Filter Value:</strong> <?php var_dump($filter_no_shipping); ?></p>
             <p><strong>Total Products Found:</strong> <?php echo count($products); ?></p>
             <p><strong>Variable Products:</strong> 
                 <?php 
                 $variable_count = 0;
                 $variant_count = 0;
+                $no_shipping_count = 0;
                 foreach ($products as $product) {
                     if ($product['is_variant']) {
                         $variant_count++;
+                        if (empty($product['shipping_class_id'])) {
+                            $no_shipping_count++;
+                        }
                     } else {
                         $wc_product = wc_get_product($product['id']);
                         if ($wc_product && $wc_product->get_type() === 'variable') {
                             $variable_count++;
+                        }
+                        if (empty($product['shipping_class_id'])) {
+                            $no_shipping_count++;
                         }
                     }
                 }
@@ -33,6 +42,7 @@ if (!defined('ABSPATH')) {
             </p>
             <p><strong>Variants Found:</strong> <?php echo $variant_count; ?></p>
             <p><strong>Simple Products:</strong> <?php echo count($products) - $variant_count - $variable_count; ?></p>
+            <p><strong>Products with No Shipping Class:</strong> <?php echo $no_shipping_count; ?></p>
         </div>
         <?php endif; ?>
         

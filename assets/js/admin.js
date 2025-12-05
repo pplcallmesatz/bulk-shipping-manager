@@ -9,6 +9,10 @@ jQuery(document).ready(function($) {
     
     // Initialize the plugin
     function initBSCM() {
+        // Set initial filter state
+        currentFilterNoShipping = $('#bscm-filter-no-shipping').is(':checked');
+        console.log('Initial filter state:', currentFilterNoShipping);
+        
         bindEvents();
         updateStats();
     }
@@ -58,6 +62,7 @@ jQuery(document).ready(function($) {
         // Filter no shipping class
         $('#bscm-filter-no-shipping').on('change', function() {
             currentFilterNoShipping = $(this).is(':checked');
+            console.log('Filter changed:', currentFilterNoShipping);
             currentPage = 1;
             loadProducts();
         });
@@ -198,6 +203,8 @@ jQuery(document).ready(function($) {
     // Load products via AJAX
     function loadProducts() {
         showLoading();
+        
+        console.log('Loading products with filter:', currentFilterNoShipping);
         
         $.ajax({
             url: bscm_ajax.ajax_url,

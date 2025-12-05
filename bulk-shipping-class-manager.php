@@ -100,7 +100,7 @@ class BulkShippingClassManager {
         $shipping_classes = $this->get_shipping_classes();
         $current_page = isset($_GET['paged']) ? max(1, intval($_GET['paged'])) : 1;
         $search = isset($_GET['search']) ? sanitize_text_field($_GET['search']) : '';
-        $filter_no_shipping = isset($_GET['filter_no_shipping']) ? (bool)$_GET['filter_no_shipping'] : false;
+        $filter_no_shipping = isset($_GET['filter_no_shipping']) ? filter_var($_GET['filter_no_shipping'], FILTER_VALIDATE_BOOLEAN) : false;
         $per_page = 20;
         
         $products = $this->get_products($current_page, $per_page, $search, $filter_no_shipping);
@@ -140,16 +140,6 @@ class BulkShippingClassManager {
             $args['s'] = $search;
         }
         
-        // Filter for products with no shipping class
-        if ($filter_no_shipping) {
-            $args['tax_query'] = array(
-                array(
-                    'taxonomy' => 'product_shipping_class',
-                    'operator' => 'NOT EXISTS'
-                )
-            );
-        }
-        
         $query = new WP_Query($args);
         $products = array();
         
@@ -174,6 +164,15 @@ class BulkShippingClassManager {
                                 $variation_product = wc_get_product($variation_id);
                                 
                                 if ($variation_product && $variation_product->get_status() === 'publish') {
+                                    // Check if this variation should be included based on filter
+                                    if ($filter_no_shipping) {
+                                        $variation_shipping_class_id = $variation_product->get_shipping_class_id();
+                                        if (!empty($variation_shipping_class_id)) {
+                                            continue; // Skip this variation if it has a shipping class
+                                        }
+                                    }
+                                    // If filter is not active, include all variations
+                                    
                                     // Get variation attributes
                                     $variation_attributes = array();
                                     $attributes = $variation_product->get_variation_attributes();
@@ -238,6 +237,15 @@ class BulkShippingClassManager {
                                     $variation_product = wc_get_product($variation_id);
                                     
                                     if ($variation_product) {
+                                        // Check if this variation should be included based on filter
+                                        if ($filter_no_shipping) {
+                                            $variation_shipping_class_id = $variation_product->get_shipping_class_id();
+                                            if (!empty($variation_shipping_class_id)) {
+                                                continue; // Skip this variation if it has a shipping class
+                                            }
+                                        }
+                                        // If filter is not active, include all variations
+                                        
                                         $variation_attributes = array();
                                         $attributes = $variation_product->get_variation_attributes();
                                         
@@ -269,13 +277,17 @@ class BulkShippingClassManager {
                                     }
                                 }
                             } else {
-                                // Still no variations found, show parent
-                                $products[] = $this->create_product_array($product, false);
+                                // Still no variations found, check if parent should be shown
+                                if (!$filter_no_shipping || empty($product->get_shipping_class_id())) {
+                                    $products[] = $this->create_product_array($product, false);
+                                }
                             }
                         }
                     } else {
-                        // Simple product
-                        $products[] = $this->create_product_array($product, false);
+                        // Simple product - check if it should be included based on filter
+                        if (!$filter_no_shipping || empty($product->get_shipping_class_id())) {
+                            $products[] = $this->create_product_array($product, false);
+                        }
                     }
                 }
             }
@@ -327,6 +339,7 @@ class BulkShippingClassManager {
     // }
     
     public function get_total_products($search = '', $filter_no_shipping = false) {
+        // Get all products first
         $args = array(
             'post_type' => 'product',
             'post_status' => 'publish',
@@ -338,18 +351,80 @@ class BulkShippingClassManager {
             $args['s'] = $search;
         }
         
-        // Filter for products with no shipping class
-        if ($filter_no_shipping) {
-            $args['tax_query'] = array(
-                array(
-                    'taxonomy' => 'product_shipping_class',
-                    'operator' => 'NOT EXISTS'
-                )
-            );
+        $query = new WP_Query($args);
+        $total_count = 0;
+        
+        if ($query->have_posts()) {
+            foreach ($query->posts as $product_id) {
+                $product = wc_get_product($product_id);
+                
+                if ($product) {
+                    $product_type = $product->get_type();
+                    
+                    if ($product_type === 'variable') {
+                        // Count variable product variants
+                        $variations = $product->get_children(true);
+                        
+                        if (!empty($variations)) {
+                            foreach ($variations as $variation_id) {
+                                $variation_product = wc_get_product($variation_id);
+                                
+                                if ($variation_product && $variation_product->get_status() === 'publish') {
+                                    // Check if this variation should be counted based on filter
+                                    if ($filter_no_shipping) {
+                                        $variation_shipping_class_id = $variation_product->get_shipping_class_id();
+                                        if (!empty($variation_shipping_class_id)) {
+                                            continue; // Skip this variation if it has a shipping class
+                                        }
+                                    }
+                                    $total_count++;
+                                }
+                            }
+                        }
+                        
+                        // If no variations were counted, try alternative method
+                        if ($total_count == 0) {
+                            $variation_query = new WP_Query(array(
+                                'post_type' => 'product_variation',
+                                'post_parent' => $product_id,
+                                'post_status' => 'publish',
+                                'posts_per_page' => -1,
+                                'fields' => 'ids'
+                            ));
+                            
+                            if ($variation_query->have_posts()) {
+                                foreach ($variation_query->posts as $variation_id) {
+                                    $variation_product = wc_get_product($variation_id);
+                                    
+                                    if ($variation_product) {
+                                        // Check if this variation should be counted based on filter
+                                        if ($filter_no_shipping) {
+                                            $variation_shipping_class_id = $variation_product->get_shipping_class_id();
+                                            if (!empty($variation_shipping_class_id)) {
+                                                continue; // Skip this variation if it has a shipping class
+                                            }
+                                        }
+                                        $total_count++;
+                                    }
+                                }
+                            } else {
+                                // No variations found, check if parent should be counted
+                                if (!$filter_no_shipping || empty($product->get_shipping_class_id())) {
+                                    $total_count++;
+                                }
+                            }
+                        }
+                    } else {
+                        // Simple product - check if it should be counted based on filter
+                        if (!$filter_no_shipping || empty($product->get_shipping_class_id())) {
+                            $total_count++;
+                        }
+                    }
+                }
+            }
         }
         
-        $query = new WP_Query($args);
-        return $query->found_posts;
+        return $total_count;
     }
     
     public function ajax_update_shipping_class() {
@@ -458,7 +533,13 @@ class BulkShippingClassManager {
         
         $page = isset($_POST['page']) ? intval($_POST['page']) : 1;
         $search = isset($_POST['search']) ? sanitize_text_field($_POST['search']) : '';
-        $filter_no_shipping = isset($_POST['filter_no_shipping']) ? (bool)$_POST['filter_no_shipping'] : false;
+        $filter_no_shipping = isset($_POST['filter_no_shipping']) ? filter_var($_POST['filter_no_shipping'], FILTER_VALIDATE_BOOLEAN) : false;
+        
+        // Debug logging
+        if (current_user_can('manage_options')) {
+            error_log('BSCM Debug - Filter received: ' . ($filter_no_shipping ? 'true' : 'false'));
+        }
+        
         $per_page = 20;
         
         $products = $this->get_products($page, $per_page, $search, $filter_no_shipping);
